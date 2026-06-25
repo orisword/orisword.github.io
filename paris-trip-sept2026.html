@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巴黎深度行程 · 9月14–21日 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap');
+
+  :root {
+    --bg: #F7F4EF;
+    --card: #FFFFFF;
+    --border: #E8E2D9;
+    --text: #1A1714;
+    --muted: #7A7268;
+    --accent: #B85C38;
+    --accent-light: #F5E8E2;
+    --blue: #2C5F8A;
+    --blue-light: #E3EDF5;
+    --green: #3A7D52;
+    --green-light: #E3F0E9;
+    --amber: #A0732A;
+    --amber-light: #F5EDDD;
+    --purple: #6B4FA0;
+    --purple-light: #EDE8F5;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Noto Sans HK', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #1A1714 0%, #2C1810 50%, #3D2415 100%);
+    color: #fff;
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #B85C38;
+    background: rgba(184,92,56,0.15);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    border: 1px solid rgba(184,92,56,0.3);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-chips {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .hero-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+
+  /* NAV TABS */
+  .nav-wrapper {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-scroll {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0 1rem;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0.85rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: var(--font-body);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-btn:hover { color: var(--text); }
+
+  /* PANELS */
+  .panel { display: none; padding: 1.25rem 1rem 3rem; max-width: 720px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* SECTION LABEL */
+  .sect-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  /* INFO GRID */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .info-card .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; font-weight: 500; }
+  .info-card .val { font-size: 15px; font-weight: 600; color: var(--text); }
+
+  /* DAY CARD */
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+  }
+  .day-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    flex-shrink: 0;
+    font-family: var(--font-display);
+  }
+  .day-header-text .title { font-size: 15px; font-weight: 600; }
+  .day-header-text .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  /* TIMELINE */
+  .timeline { padding: 0.5rem 0; }
+  .ev {
+    display: flex;
+    gap: 12px;
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+  .ev:last-child { border-bottom: none; }
+  .ev:hover { background: var(--bg); }
+  .ev-time {
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 48px;
+    padding-top: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ev-dot-col { display: flex; flex-direction: column; align-items: center; gap: 0; padding-top: 5px; }
+  .ev-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-transit { background: var(--blue); }
+  .dot-sight { background: var(--green); }
+  .dot-food { background: var(--accent); }
+  .dot-tip { background: var(--amber); }
+  .ev-body { flex: 1; min-width: 0; }
+  .ev-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .ev-desc { font-size: 13px; color: #4A4540; line-height: 1.6; }
+  .ev-desc b { color: var(--text); font-weight: 600; }
+
+  /* CHIPS / LINKS */
+  .ev-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg);
+    transition: all 0.12s;
+    font-weight: 500;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+  .chip-map { border-color: var(--blue-light); color: var(--blue); background: var(--blue-light); }
+  .chip-map:hover { border-color: var(--blue); }
+  .chip-book { border-color: var(--green-light); color: var(--green); background: var(--green-light); }
+  .chip-book:hover { border-color: var(--green); }
+
+  /* BADGES */
+  .badge {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 10px;
+    letter-spacing: 0.03em;
+  }
+  .badge-bib { background: var(--accent-light); color: var(--accent); }
+  .badge-free { background: var(--green-light); color: var(--green); }
+  .badge-book { background: var(--blue-light); color: var(--blue); }
+
+  /* TIP BOX */
+  .tip-box {
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .tip-box .tip-title { font-weight: 700; color: var(--amber); margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* FOOD TABLE */
+  .food-section { margin-bottom: 1.25rem; }
+  .food-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text);
+    padding: 0.6rem 1.25rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .food-row {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .food-row:last-child { border-bottom: none; }
+  .food-row .rest-name { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .food-row .rest-addr { color: var(--muted); font-size: 12px; margin-bottom: 3px; }
+  .food-row .rest-desc { color: #4A4540; font-size: 13px; line-height: 1.5; }
+
+  /* LEGEND */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    padding: 0.85rem 1.25rem;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* FOOTER */
+  .footer-note {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .hero h1 { font-size: 1.5rem; }
+    .panel { padding: 1rem 0.75rem 3rem; }
+    .ev { padding: 0.65rem 0.85rem; }
+    .ev-time { min-width: 42px; font-size: 10px; }
+    .day-header { padding: 0.85rem 1rem; }
+    .food-title, .food-row { padding-left: 1rem; padding-right: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">文青情侶深度遊</div>
+  <h1>巴黎 8 日行程<br>9月14–21日 2026</h1>
+  <p class="hero-sub">Eurostar 往返 · 住宿 19e Airbnb · Laumière Metro</p>
+  <div class="hero-chips">
+    <span class="hero-chip">🗼 艾菲爾鐵塔</span>
+    <span class="hero-chip">🎨 羅浮宮 · 奧賽</span>
+    <span class="hero-chip">⛪ 聖母院 · 聖心堂</span>
+    <span class="hero-chip">🦪 海鮮 · 蝸牛 · 鵝肝</span>
+    <span class="hero-chip">🛶 Canal Saint-Martin</span>
+  </div>
+</div>
+
+<div class="nav-wrapper">
+  <div class="nav-scroll">
+    <button class="tab-btn active" onclick="showTab('prep')">出發前</button>
+    <button class="tab-btn" onclick="showTab('d1')">Day 1 · 9/14</button>
+    <button class="tab-btn" onclick="showTab('d2')">Day 2 · 9/15</button>
+    <button class="tab-btn" onclick="showTab('d3')">Day 3 · 9/16</button>
+    <button class="tab-btn" onclick="showTab('d4')">Day 4 · 9/17</button>
+    <button class="tab-btn" onclick="showTab('d5')">Day 5 · 9/18</button>
+    <button class="tab-btn" onclick="showTab('d6')">Day 6 · 9/19</button>
+    <button class="tab-btn" onclick="showTab('d7')">Day 7 · 9/20</button>
+    <button class="tab-btn" onclick="showTab('d8')">Day 8 · 9/21</button>
+    <button class="tab-btn" onclick="showTab('food')">美食總表</button>
+    <button class="tab-btn" onclick="showTab('tips')">實用貼士</button>
+  </div>
+</div>
+
+<!-- ===== PREP ===== -->
+<div id="prep" class="panel active">
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot dot-transit"></div>交通移動</div>
+    <div class="legend-item"><div class="legend-dot dot-sight"></div>景點參觀</div>
+    <div class="legend-item"><div class="legend-dot dot-food"></div>飲食</div>
+    <div class="legend-item"><div class="legend-dot dot-tip"></div>貼士提醒</div>
+  </div>
+
+  <div class="sect-label">交通票：到達後第一件事</div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">🎫</div>
+      <div class="day-header-text">
+        <div class="title">Navigo Découverte 周票</div>
+        <div class="sub">9月14日（周一）到達即買，最划算</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">必做</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">購買 Navigo Découverte 周票 <span class="badge badge-book">€32.40/人</span></div>
+          <div class="ev-desc">到達 Gare du Nord 後在售票機或窗口購買。所需：① 護照相尺寸相片（3×2.5cm，建議預先在英國打印，或到達後用站內拍照亭€5拍）② Navigo Découverte 卡費€5（一次性）③ 周票€32.40。<br><br>周票星期一生效、星期日午夜到期——9月14日正係星期一，<b>超抵用</b>！涵蓋所有地鐵、RER、巴士、電車，全市任搭（兩人各買一張，不可共用）。<br><br>⚠️ 2026年起紙票已全面停用，必須用 Navigo 卡或手機 NFC App。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes" target="_blank">🌐 RATP官網</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">備用</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">手機 App 版（免帶實體卡）</div>
+          <div class="ev-desc">下載 <b>Île-de-France Mobilités App</b> 或 <b>Bonjour RATP App</b>，用 NFC 手機直接拍入閘，毋須實體卡及相片。英國 SIM 卡可用作電話驗証。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.iledefrance-mobilites.fr/en/tickets-and-fares" target="_blank">🌐 IDF Mobilités</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-label">博物館門票：出發前立即預訂</div>
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">🎟</div>
+      <div class="day-header-text">
+        <div class="title">必訂景點門票</div>
+        <div class="sub">旺季極快爆滿，越早訂越好</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">必訂</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🖼 羅浮宮 Louvre <span class="badge badge-book">非歐盟成人 €32</span></div>
+          <div class="ev-desc">周二關閉。必須在官網預訂指定時段，否則排隊超過2小時。建議選<b>星期五延至9:45pm</b>，或一早9am入場。只在官方網站 ticketlouvre.fr 出售。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.ticketlouvre.fr" target="_blank">🎫 訂票</a>
+            <a class="chip chip-map" href="https://maps.app.goo.gl/Kf1H5x4Fh7RvH5Bz7" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">必訂</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🎨 奧賽博物館 Musée d'Orsay <span class="badge badge-book">€17.50</span></div>
+          <div class="ev-desc">周一關閉。周四延至9:45pm。在線訂票可 skip the line，直接入A門。印象派大師：莫奈、梵高、雷諾瓦。預留2-3小時。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.musee-orsay.fr/en/visit/booking" target="_blank">🎫 訂票</a>
+            <a class="chip chip-map" href="https://maps.app.goo.gl/orsay" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">必訂</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🗼 艾菲爾鐵塔 Tour Eiffel <span class="badge badge-book">€23–37/人</span></div>
+          <div class="ev-desc">9月仍屬旺季，walk-up排隊可達2-3小時！官網最多<b>提前60天</b>訂，推薦選日落時段（19-20時），最美且可見整點 sparkle 燈光秀。二樓€23已非常值得，頂層€37。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://ticket.toureiffel.paris/en" target="_blank">🎫 官方訂票</a>
+            <a class="chip chip-map" href="https://maps.app.goo.gl/eiffel" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">免費</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">⛪ 聖母院 Notre-Dame <span class="badge badge-free">入場免費</span></div>
+          <div class="ev-desc">2024年12月重開，免費入場但<b>強烈建議預約</b>（當天或前一兩天在官網/App 訂，名額有限，要頻繁刷新）。鐘樓（Bell Towers）需另購票€16，只在 CMN 官網訂，<b>無現場售票</b>。<br><br>⚠️ 任何聲稱出售聖母院門票的網站都是騙局！</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://resa.notredamedeparis.fr/en" target="_blank">🎫 免費預約</a>
+            <a class="chip chip-map" href="https://maps.app.goo.gl/notredame" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">💡 省錢貼士：巴黎博物館通行證</div>
+    巴黎博物館通行證（Paris Museum Pass）：2日€62 / 4日€84 / 6日€112，涵蓋奧賽、聖禮拜堂、凡爾賽等。⚠️ 注意：羅浮宮<b>不再包含在 PMP 內</b>，需另外訂時段入場。如計劃3個以上博物館，PMP 非常抵。
+    <div style="margin-top:6px"><a class="chip chip-book" href="https://www.parismuseumpass.fr/en" target="_blank">🌐 PMP官網</a></div>
+  </div>
+
+</div>
+
+<!-- ===== DAY 1 ===== -->
+<div id="d1" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">1</div>
+      <div class="day-header-text">
+        <div class="title">9月14日（周一）· 抵達 + Canal Saint-Martin</div>
+        <div class="sub">Eurostar 07:01 出發 → 09:29 到達 Paris Gare du Nord</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">07:01</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚂 Eurostar 9004 · 倫敦出發</div>
+          <div class="ev-desc">建議06:00前到 St Pancras——Eurostar 有英法聯合出境海關，需預留足夠時間。帶好護照及 Eurostar 電子票。</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:29</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚉 到達 Gare du Nord → 立即買 Navigo 周票</div>
+          <div class="ev-desc">兩人各購 Navigo Découverte 周票（€37.40/人，含卡費）。帶好預先打印相片！</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://maps.app.goo.gl/GareduNord" target="_blank">📍 Gare du Nord</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:15</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 地鐵去 Airbnb（約8分鐘）</div>
+          <div class="ev-desc">Gare du Nord → <b>地鐵5號線</b>（方向 Bobigny）→ <b>Laumière 站</b>（3個站）→ 步行至 Airbnb。先放行李。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Gare+du+Nord,+Paris/Laumiere+Metro+Station,+Paris" target="_blank">📍 導航路線</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">11:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">☕ 附近咖啡廳醒神 · 19e 街區</div>
+          <div class="ev-desc">Buttes-Chaumont 一帶有不少本地咖啡廳。點一杯 café crème + croissant，用廣東話說：「正式開始巴黎之旅」。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Parc+des+Buttes-Chaumont,+Paris,+France" target="_blank">📍 Buttes-Chaumont公園</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去 Canal Saint-Martin（約15分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b> → Gare de l'Est → 步行15分鐘，或 → <b>轉2號線</b> → République → 步行10分鐘。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station,+Paris/Canal+Saint-Martin,+Paris,+France" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🛶 Canal Saint-Martin 漫步（2小時）</div>
+          <div class="ev-desc">巴黎最文青的運河街區。沿 <b>Quai de Valmy</b> 或 <b>Quai de Jemmapes</b> 漫步，看水閘（écluses）、鑄鐵拱橋。9月天氣舒適，最宜坐在岸邊感受氛圍。必到：<b>Chez Prune</b>（運河畔老牌咖啡館）、<b>Antoine et Lili</b>（色彩繽紛服裝店）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Canal+Saint-Martin,+Paris,+France" target="_blank">📍 運河地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：Le Galopin <span class="badge badge-bib">Bib Gourmand</span></div>
+          <div class="ev-desc">地址：34 Rue Sainte-Marthe, 75010（Canal Saint-Martin 附近）。主廚 Romain Tischenko 曾贏法國版 Top Chef，新派法式料理，菜單每日更換，本地食材。晚市約€45-55/人（含酒）。<b>強烈建議提前在 TheFork 訂位。</b></div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Le+Galopin,+34+Rue+Sainte-Marthe,+75010+Paris" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://www.thefork.com/restaurant/le-galopin-paris" target="_blank">🍴 TheFork訂位</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">21:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 返回 Laumière（約10分鐘）</div>
+          <div class="ev-desc">République → <b>5號線</b>（方向 Bobigny）→ Laumière。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 2 ===== -->
+<div id="d2" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">2</div>
+      <div class="day-header-text">
+        <div class="title">9月15日（周二）· 瑪黑區 Le Marais</div>
+        <div class="sub">羅浮宮周二關閉，今日走瑪黑，完美！</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">08:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去瑪黑區（約20分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b>（方向 Place d'Italie）→ <b>République</b> → 步行15分鐘至 Rue de Bretagne。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Rue+de+Bretagne,+Paris,+France" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">☕ 早餐：Du Pain et des Idées</div>
+          <div class="ev-desc">地址：34 Rue Yves Toudic, 75010（Canal Saint-Martin 北部）。巴黎最著名麵包店之一，必試 <b>pavé aux fruits</b>（水果酥）和 <b>chausson à la pistache</b>（開心果酥）。周一至五開，周六日休——今日周二正常！</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Du+Pain+et+des+Id%C3%A9es,+34+Rue+Yves+Toudic,+75010+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🏛 Centre Pompidou 外觀打卡</div>
+          <div class="ev-desc">地址：Place Georges-Pompidou, 75004。「工廠式」管道外觀本身就是打卡位，前廣場有街頭藝人。入館（€15）可見 Picasso、Matisse、Duchamp 等現代藝術。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Centre+Pompidou,+Paris,+France" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://www.centrepompidou.fr/en" target="_blank">🌐 官網</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">11:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚶 瑪黑區漫步路線（2.5小時）</div>
+          <div class="ev-desc">Pompidou → <b>Rue des Archives</b> → <b>Place des Vosges</b>（1612年最古老廣場，拱廊迴廊） → Victor Hugo 故居（免費入場） → <b>Rue de Bretagne</b> → <b>Marché des Enfants Rouges</b>（巴黎最老有蓋市集） → <b>Rue des Francs Bourgeois</b>（名店購物街）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Place+des+Vosges,+Paris,+France" target="_blank">📍 Place des Vosges</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+des+Enfants+Rouges,+39+Rue+de+Bretagne,+75003+Paris" target="_blank">📍 Marché des Enfants Rouges</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 午餐：Marché des Enfants Rouges（食市）</div>
+          <div class="ev-desc">地址：39 Rue de Bretagne, 75003。1615年最古老有蓋市集，有摩洛哥、日本、法式、意大利等攤位，人均€15-20。<b>必試：有生蠔攤！</b>周二至六9時至20時。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+des+Enfants+Rouges,+39+Rue+de+Bretagne,+75003+Paris,+France" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">14:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🎨 Musée Picasso Paris</div>
+          <div class="ev-desc">地址：5 Rue de Thorigny, 75003。館藏超過5000件畢加索作品。門票€14，周二至五10am–6pm，周末9:30am–6pm。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Mus%C3%A9e+Picasso+Paris,+5+Rue+de+Thorigny,+75003+Paris" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://www.museepicassoparis.fr/en" target="_blank">🎫 訂票</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：Septime <span class="badge badge-bib">Bib Gourmand · 極難訂</span></div>
+          <div class="ev-desc">地址：80 Rue de Charonne, 75011（Bastille 附近）。巴黎最炙手可熱的創意法式，訂位難度極高，<b>建議出發前數月試訂</b>。午餐 menu€45，晚市€70+。訂不到可去旁邊 <b>Clamato</b>（海鮮生蠔，同一集團，walk-in only）。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.septime-charonne.fr" target="_blank">🍴 Septime訂位</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Septime,+80+Rue+de+Charonne,+75011+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 3 ===== -->
+<div id="d3" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">3</div>
+      <div class="day-header-text">
+        <div class="title">9月16日（周三）· 第六區 + 聖母院</div>
+        <div class="sub">左岸最文青地帶 · Marché Grenelle 今日（周三）開！</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">09:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去第六區 Saint-Germain（約30分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b> → République → <b>轉4號線</b>（方向 Montrouge）→ <b>Saint-Germain-des-Prés</b>（6個站）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Saint-Germain-des-Pr%C3%A9s+Metro+Station" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">☕ Café de Flore 或 Les Deux Magots</div>
+          <div class="ev-desc">Place Saint-Germain-des-Prés 旁。沙特、波伏娃的老巢。咖啡約€5-7，坐外位打卡免費（哈哈）。旁邊 <b>Brasserie Lipp</b> 係一代傳奇法式餐廳。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Caf%C3%A9+de+Flore,+172+Bd+Saint-Germain,+75006+Paris" target="_blank">📍 Café de Flore</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚶 第六區漫步（2小時）</div>
+          <div class="ev-desc">Saint-Germain → <b>Rue Jacob</b>（古書店、藝廊）→ <b>Rue de Seine</b>（畫廊街）→ <b>Rue de Buci</b>（市集街，買早市食物）→ <b>Pont Neuf</b>（巴黎最古老橋，看西堤島全景）→ <b>Bouquinistes</b>（塞納河畔綠色書攤，有平價舊書、海報）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Pont+Neuf,+Paris,+France" target="_blank">📍 Pont Neuf</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Les+Bouquinistes+de+Paris,+Paris,+France" target="_blank">📍 書攤</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 午餐：Allard（第六區）<span class="badge badge-bib">Bib Gourmand · 蝸牛必食</span></div>
+          <div class="ev-desc">地址：41 Rue Saint-André-des-Arts, 75006。1931年創辦，正宗巴黎法式 bistro。<b>蝸牛、鵝肝、油封鴨都有！</b>午市套餐約€35-45，食蝸牛必點。需提前訂位。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Allard,+41+Rue+Saint-Andr%C3%A9-des-Arts,+75006+Paris" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://www.restaurant-allard.fr" target="_blank">🍴 訂位</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">14:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">⛪ 聖母院 Notre-Dame（步行15分鐘）</div>
+          <div class="ev-desc">從第六區步行過 Pont Saint-Michel 即到。免費入場，但需提前在官網/App 預約時段（當天查看有無空位，早上刷新）。修復後的白色石材令人震撼！可考慮加購<b>鐘樓票€16</b>（CMN官網另訂），攀424級梯見石雕怪獸及全景。逗留1-1.5小時。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://resa.notredamedeparis.fr/en" target="_blank">🎫 免費預約</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Notre-Dame+de+Paris,+6+Parvis+Notre-Dame+-+Pl.+Jean-Paul+II,+75004+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">16:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">💎 Sainte-Chapelle 聖禮拜堂</div>
+          <div class="ev-desc">地址：8 Blvd du Palais（聖母院步行5分鐘）。15面窗共1113幅聖經故事彩色玻璃，陽光一照美絕人寰。門票€13，或博物館通行證免費。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.sainte-chapelle.fr/en" target="_blank">🎫 訂票</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Sainte-Chapelle,+8+Bd+du+Palais,+75001+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：Chez Fernand（第六區 · 蝸牛）</div>
+          <div class="ev-desc">地址：9 Rue Christine, 75006。正統左岸 bistro，黑板菜單每日更換。<b>勃艮第奶油蒜蓉蝸牛評論極佳！</b>人均€35-45。<b>⚠️ 周六日休息，周一至五開。</b>需提前訂位。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Chez+Fernand,+9+Rue+Christine,+75006+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 4 ===== -->
+<div id="d4" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">4</div>
+      <div class="day-header-text">
+        <div class="title">9月17日（周四）· 羅浮宮全日</div>
+        <div class="sub">周四延至21:45 · 預留最少5-6小時</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">08:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去羅浮宮（約25分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b> → Gare de l'Est → <b>轉7號線</b>（方向 Villejuif）→ <b>Palais Royal–Musée du Louvre</b>（4個站）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Palais+Royal+Mus%C3%A9e+du+Louvre+Metro+Station" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🖼 羅浮宮 Musée du Louvre <span class="badge badge-book">€32·非歐盟</span></div>
+          <div class="ev-desc">憑預訂時段票直入玻璃金字塔，免排隊。<b>必看路線：</b><br>① 德農館（Denon）：蒙娜麗莎、維納斯婚禮、自由引導人民<br>② 蘇利館（Sully）：Venus de Milo、古埃及、希臘文物<br>③ 黎賽留館（Richelieu）：法式裝飾藝術、近東文物<br><br>周四延至21:45，可以慢慢逛！建議帶自己食物在 Cour Napoléon 廣場食午餐。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.ticketlouvre.fr" target="_blank">🎫 訂票</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Louvre+Museum,+Paris,+France" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🥐 午餐：杜樂麗花園或附近</div>
+          <div class="ev-desc">Jardin des Tuileries 內有 Café Renard。或帶食物在花園野餐，望著方尖碑食，係一種享受。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Jardin+des+Tuileries,+Paris,+France" target="_blank">📍 杜樂麗花園</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">14:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🖼 繼續羅浮宮下午場</div>
+          <div class="ev-desc">伊斯蘭藝術館（新翼，必看波斯地毯、金屬器）、古代近東文物（Khorsabad 巨型人面牛身像）。下午光線斜射入展廳特別漂亮。</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">17:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🌇 步行：Place de la Concorde 日落</div>
+          <div class="ev-desc">出館後沿杜樂麗花園步行至 <b>Place de la Concorde</b>（方尖碑），再到 <b>Pont de la Concorde</b> 看塞納河日落。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Place+de+la+Concorde,+Paris,+France" target="_blank">📍 Concorde廣場</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：Le Comptoir de la Gastronomie <span class="badge badge-bib">Bib Gourmand</span></div>
+          <div class="ev-desc">地址：34 Rue Montmartre, 75001（羅浮宮附近，步行10分鐘）。百年老店，頂級食材：<b>鵝肝 foie gras、油封鴨 confit de canard、松露</b>，人均€40-55。氣氛老巴黎，非常值得。需預訂。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Le+Comptoir+de+la+Gastronomie,+34+Rue+Montmartre,+75001+Paris" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://www.lecomptoirdelagastronomie.com" target="_blank">🍴 訂位</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 5 ===== -->
+<div id="d5" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">5</div>
+      <div class="day-header-text">
+        <div class="title">9月18日（周五）· 蒙馬特 Montmartre</div>
+        <div class="sub">藝術家山丘 · 最佳日落地點</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">09:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去 Abbesses 站（約25分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b> → Gare du Nord → <b>轉2號線</b>（方向 Nation）→ <b>Anvers 站</b>（搭纜車上山）或 <b>Abbesses 站</b>（步行上山）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Abbesses+Paris" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">☕ 早餐：Café des Deux Moulins</div>
+          <div class="ev-desc">地址：15 Rue Lepic, 75018。電影《天使愛美麗》（Amélie）拍攝地！Art Nouveau 風格，坐在 Amélie 的位置喝杯咖啡，再走去 Abbesses 廣場（有法國最美麗的 Art Nouveau 地鐵入口之一）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Caf%C3%A9+des+Deux+Moulins,+15+Rue+Lepic,+75018+Paris" target="_blank">📍 地圖（Amélie咖啡廳）</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">⛪ 聖心堂 Sacré-Cœur <span class="badge badge-free">免費入場</span></div>
+          <div class="ev-desc">從 Anvers 站搭<b>纜車</b>（用普通 Navigo 票，免額外費）上山，或步行 Rue Foyatier 台階（約15分鐘）。清晨人少，光線最好。<b>圓頂觀景台€8</b>（另購）360度全景：艾菲爾鐵塔、凱旋門、全巴黎盡在眼前。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.sacre-coeur-montmartre.com" target="_blank">🌐 官網</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Basilique+du+Sacr%C3%A9-C%C5%93ur+de+Montmartre,+Paris,+France" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">11:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🎨 蒙馬特核心漫步（2小時）</div>
+          <div class="ev-desc"><b>Place du Tertre</b>（畫家廣場）→ <b>Musée de Montmartre</b>（莫奈、Renoir 曾住此，€12）→ <b>Clos Montmartre 葡萄園</b>（9月下旬有葡萄收穫節）→ <b>Rue Lepic</b>（市場街、Moulin Radet 風車）→ <b>Moulin de la Galette</b>（雷諾瓦名畫場景，見到就打卡）</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Place+du+Tertre,+Paris,+France" target="_blank">📍 Place du Tertre</a>
+            <a class="chip chip-book" href="https://www.museedemontmartre.fr/en" target="_blank">🌐 蒙馬特博物館</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🦪 午餐：Le Wepler（Place de Clichy）</div>
+          <div class="ev-desc">地址：14 Place de Clichy, 75018（蒙馬特步行下山10分鐘）。大型海鮮 brasserie，有<b>生蠔 plateau！</b>食海鮮 + 白酒午餐，人均€30-45。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Le+Wepler,+14+Pl.+de+Clichy,+75018+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">17:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🌆 聖心堂廣場日落</div>
+          <div class="ev-desc">返回聖心堂前廣場。日落時分從樓梯上向西南望，整個巴黎在橙色夕陽下輪廓分明。帶一樽紅酒和芝士（附近 Franprix 超市有售），席地而坐，此刻是巴黎最美一幕。</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">20:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：Bouillon Pigalle（不設訂位）</div>
+          <div class="ev-desc">地址：22 Blvd de Clichy, 75018。巴黎「工人階級食堂」復興版，超抵食法式料理。<b>蝸牛€7、鵝肝€12、油封鴨€14</b>，三菜套餐約€25-35。Art Deco 裝潢，不設訂位，約18時去就不用等太久。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Bouillon+Pigalle,+22+Bd+de+Clichy,+75018+Paris" target="_blank">📍 地圖</a>
+            <a class="chip chip-book" href="https://bouillonpigalle.com" target="_blank">🌐 查看菜單</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 6 ===== -->
+<div id="d6" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">6</div>
+      <div class="day-header-text">
+        <div class="title">9月19日（周六）· 奧賽博物館 + 艾菲爾鐵塔夜景</div>
+        <div class="sub">⚠️ Marché Grenelle 周六不開（只周三、日）· 改去 Rue Cler</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">留意</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">⚠️ Marché Grenelle 今日（周六）不開</div>
+          <div class="ev-desc"><b>Marché Grenelle 只逢周三及周日開市</b>（7am–2:30pm），周六不開。今日改去 <b>Rue Cler</b>（7e，步行市集街，本地人買菜的地方，有芝士店、魚檔、酒莊、麵包店）或 <b>Marché Saxe-Breteuil</b>（Avenue de Saxe，7e，周四及周六開）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Rue+Cler,+Paris,+France" target="_blank">📍 Rue Cler</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+Saxe-Breteuil,+Paris,+France" target="_blank">📍 Marché Saxe-Breteuil</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">08:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🥐 早餐：Poilâne 麵包店（第六區）</div>
+          <div class="ev-desc">地址：8 Rue du Cherche-Midi, 75006。巴黎最著名酸種麵包店，一條麵包€9，順路帶走在奧賽附近食。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Poil%C3%A2ne,+8+Rue+du+Cherche-Midi,+75006+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">09:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去奧賽博物館（約30分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b> → République → <b>轉4號線</b> → Saint-Germain-des-Prés → 步行10分鐘。或 Laumière → <b>5號線</b> → Gare de l'Est → <b>RER C</b> → Musée d'Orsay 站（直達）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Mus%C3%A9e+d'Orsay,+Paris,+France" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🎨 奧賽博物館（3-4小時）</div>
+          <div class="ev-desc">地址：1 Rue de la Légion d'Honneur, 75007。憑線上票直入A門 skip the line。<b>必看：</b>① 莫奈《草地上的午餐》② 梵高《在阿爾的臥室》③ 雷諾瓦《Bal du Moulin de la Galette》④ 竇加《舞蹈課》⑤ 高更《塔希提女人》。<b>從5樓開始逛，最重要！</b>5樓有打卡位：大時鐘後望出去的巴黎全景。</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.musee-orsay.fr/en/visit/booking" target="_blank">🎫 訂票</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Mus%C3%A9e+d%27Orsay,+1+Rue+de+la+L%C3%A9gion+d%27Honneur,+75007+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 午餐：Rue Cler 市集街 + Le Café du Marché</div>
+          <div class="ev-desc">地址：38 Rue Cler, 75007（奧賽步行10分鐘）。Rue Cler 係本地人日常買菜的市集街，充滿生活感。Le Café du Marché 在路尾，法式 bistro，午市約€20-30，<b>油封鴨必試</b>。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Le+Caf%C3%A9+du+March%C3%A9,+38+Rue+Cler,+75007+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">15:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🌊 Champ de Mars 草坪 → 鐵塔近觀</div>
+          <div class="ev-desc">從奧賽步行過 Pont d'Iéna（約15分鐘）到 Champ de Mars 草坪，白天近距離看鐵塔，隨意坐下休息，拍特別角度的照片。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Champ+de+Mars,+Paris,+France" target="_blank">📍 Champ de Mars</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🗼 艾菲爾鐵塔登頂（日落時段）</div>
+          <div class="ev-desc">入場：Metro 6號線 <b>Bir-Hakeim 站</b>，步行11分鐘到南/東入口。憑預訂 QR code 直入，免排隊。<b>推薦：二樓觀景台€23</b>（開放式平台、玻璃地板、Champagne Bar）。整點後每隔一小時有<b>5分鐘 sparkle 燈光秀</b>——日落+燈光最美！</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://ticket.toureiffel.paris/en" target="_blank">🎫 官方訂票</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Eiffel+Tower,+Paris,+France" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">21:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 晚餐：L'Ami Jean（鐵塔附近）</div>
+          <div class="ev-desc">地址：27 Rue Malar, 75007。巴斯克風格法式料理，<b>鵝肝出色</b>，需提前訂位。人均€50。或選 Brasserie Thoumieux（79 Rue Saint-Dominique，較輕鬆，€35-45）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/L%27Ami+Jean,+27+Rue+Malar,+75007+Paris" target="_blank">📍 L'Ami Jean 地圖</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 7 ===== -->
+<div id="d7" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">7</div>
+      <div class="day-header-text">
+        <div class="title">9月20日（周日）· Marché Grenelle + 自由日</div>
+        <div class="sub">今日（周日）Marché Grenelle 正式開！7am–2:30pm</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">07:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去 Marché Grenelle（約40分鐘）</div>
+          <div class="ev-desc">Laumière → <b>5號線</b>（方向 Place d'Italie）→ Bastille → <b>轉1號線</b>（方向 La Défense）→ <b>La Motte-Picquet Grenelle</b>。市集在 Blvd de Grenelle 地鐵6號線高架橋下，La Motte-Picquet Grenelle 至 Dupleix 之間。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/March%C3%A9+Grenelle,+Paris,+France" target="_blank">📍 導航</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">08:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🥦 Marché Grenelle（周日 7am–2:30pm）✅</div>
+          <div class="ev-desc">在地鐵6號線高架橋下，百年開放式市集。<b>必試：</b><br>① 生蠔攤——9月係最佳時節，Fine de Claire 一打約€15-20，站著食<br>② 起司——Comté、Reblochon（真空包裝可帶返英國）<br>③ Périgord 食材——鵝肝罐頭、松露鹽帶回家<br>④ 剛出爐麵包 + 水果<br><br>💡 帶現金，多攤販不收卡。建議2pm前離開前先去附近 Nicolas 酒莊買一支法國紅酒。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+Grenelle,+Bd+de+Grenelle,+75015+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">10:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🌊 Champ de Mars 野餐</div>
+          <div class="ev-desc">市集食材 + 艾菲爾鐵塔作背景，找棵樹下席地野餐！巴黎人最喜愛的周日消遣。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Champ+de+Mars,+Paris,+France" target="_blank">📍 Champ de Mars</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🏛 Palais Royal + 拱廊 Passages Couverts</div>
+          <div class="ev-desc">乘地鐵返市中心（<b>1號線 Palais Royal</b>）。庭院內的黑白條紋石柱裝置（Daniel Buren 1986年名作）是必拍打卡位。步行至 <b>Galerie Vivienne</b> / <b>Galerie Véro-Dodat</b>，感受19世紀有蓋拱廊商場。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Palais-Royal,+Paris,+France" target="_blank">📍 Palais Royal</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Galerie+Vivienne,+Paris,+France" target="_blank">📍 Galerie Vivienne</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">15:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">📚 Shakespeare &amp; Company 書店</div>
+          <div class="ev-desc">地址：37 Rue de la Bûcherie, 75005（聖母院對面）。海明威、菲茨傑拉德的傳奇英語書店，隨便翻書，氣氛超好。旁邊 Shakespeare Tea Room 可喝杯茶。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Shakespeare+and+Company,+37+Rue+de+la+B%C3%BBcherie,+75005+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">18:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍦 Île Saint-Louis 散步 + Berthillon 雪糕</div>
+          <div class="ev-desc">從聖母院步行過 Pont Saint-Louis 到 Île Saint-Louis。Rue Saint-Louis-en-l'Île 係全島唯一主街，<b>Berthillon</b> 著名雪糕店在31號（€3-4一球，本地人推薦）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/%C3%8Ele+Saint-Louis,+Paris,+France" target="_blank">📍 Île Saint-Louis</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🦪 晚餐：Huîtrerie Régis（生蠔之夜）</div>
+          <div class="ev-desc">地址：3 Rue de Montfaucon, 75006。巴黎知名生蠔專門店，一打 Fine de Claire €25，配麵包奶油。非常受歡迎，<b>需提前訂位</b>！或選 La Coupole（102 Blvd du Montparnasse，Art Deco 殿堂，生蠔 + 海鮮拼盤 + 鵝肝，人均€40-60）。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Hu%C3%AEtrerie+R%C3%A9gis,+3+Rue+de+Montfaucon,+75006+Paris" target="_blank">📍 Huîtrerie Régis</a>
+            <a class="chip chip-map" href="https://www.google.com/maps/place/La+Coupole,+102+Bd+du+Montparnasse,+75014+Paris" target="_blank">📍 La Coupole</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DAY 8 ===== -->
+<div id="d8" class="panel">
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-num">8</div>
+      <div class="day-header-text">
+        <div class="title">9月21日（周一）· 最後半天 → 返倫敦</div>
+        <div class="sub">Eurostar 20:02 出發 · 建議19:00前到達 Gare du Nord</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">09:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-sight"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🌿 晨早：Buttes-Chaumont 公園</div>
+          <div class="ev-desc">步行距離 Airbnb 約10分鐘。巴黎最美的英式公園，有懸崖小島、湖面倒影、小廟宇。帶咖啡在湖邊坐，做最後回味。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Parc+des+Buttes-Chaumont,+Paris,+France" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">11:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">☕ 最後早午餐：19e 街區</div>
+          <div class="ev-desc">Avenue Jean Jaurès 或 Rue de Crimée 有幾間本地 brasserie。最後一頓法式早午餐：croissant + œuf cocotte（焗蛋）+ café au lait。</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">13:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🛍 最後購物 · Monoprix / 超市</div>
+          <div class="ev-desc"><b>帶回英國的伴手禮：</b><br>• Maille 芥末（Dijon 原廠，各超市有售）<br>• Valrhona 朱古力（法國頂級朱古力）<br>• 鵝肝罐頭 foie gras en conserve（真空包裝可帶機）<br>• Comté / Beaufort 芝士（真空包可帶）<br>• Calisson / Bêtises de Cambrai 糖果<br>• Fleur de sel 鹽之花</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">17:30</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-food"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🍽 最後晚餐：Bouillon Chartier（車站附近）</div>
+          <div class="ev-desc">地址：7 Rue du Faubourg Montmartre, 75009（步行到 Gare du Nord 約15分鐘）。1896年開業，傳奇法式大食堂，<b>超抵食！</b>蝸牛€7、牛尾湯€5、油封鴨€15。不設訂位，<b>建議18時前去</b>就不用等。完美收尾。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/place/Bouillon+Chartier,+7+Rue+du+Faubourg+Montmartre,+75009+Paris" target="_blank">📍 地圖</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">19:00</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚇 去 Gare du Nord（預留足夠時間！）</div>
+          <div class="ev-desc">Airbnb / 市區 → <b>5號線</b> → Gare du Nord（約8分鐘）。<b>建議19時前到站</b>——Eurostar 出境需過英法聯合邊境管制，周一晚可能有人龍，預留最少1小時。</div>
+          <div class="ev-links">
+            <a class="chip chip-map" href="https://www.google.com/maps/dir/Laumiere+Metro+Station/Gare+du+Nord,+Paris,+France" target="_blank">📍 導航到 Gare du Nord</a>
+          </div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">20:02</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">🚂 Eurostar 9063 · 返倫敦</div>
+          <div class="ev-desc">22:30 到達 London St Pancras International。Bon voyage！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOD ===== -->
+<div id="food" class="panel">
+  <div class="sect-label">按食材分類</div>
+
+  <div class="day-card food-section">
+    <div class="food-title">🐌 蝸牛 Escargots de Bourgogne</div>
+    <div class="food-row">
+      <div class="rest-name">Allard <span class="badge badge-bib">Bib Gourmand</span></div>
+      <div class="rest-addr">41 Rue Saint-André-des-Arts, 75006 · 需訂位</div>
+      <div class="rest-desc">1931年創辦，黑色蒜香奶油，最老牌做法。午市€35-45。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Allard,+41+Rue+Saint-Andr%C3%A9-des-Arts,+75006+Paris" target="_blank">📍 地圖</a><a class="chip chip-book" href="https://www.restaurant-allard.fr" target="_blank">🍴 訂位</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Chez Fernand</div>
+      <div class="rest-addr">9 Rue Christine, 75006 · 周六日休 · 需訂位</div>
+      <div class="rest-desc">左岸 bistro，黑板菜單，蝸牛評論極佳。人均€35-45。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Chez+Fernand,+9+Rue+Christine,+75006+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Bouillon Pigalle</div>
+      <div class="rest-addr">22 Blvd de Clichy, 75018 · 不設訂位</div>
+      <div class="rest-desc">最抵食，蝸牛€7一份，Art Deco 裝潢，約18時去免等。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Bouillon+Pigalle,+22+Bd+de+Clichy,+75018+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Bouillon Chartier</div>
+      <div class="rest-addr">7 Rue du Faubourg Montmartre, 75009 · 不設訂位</div>
+      <div class="rest-desc">1896年開業，超抵，蝸牛€7，全套三菜約€25。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Bouillon+Chartier,+7+Rue+du+Faubourg+Montmartre,+75009+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+  </div>
+
+  <div class="day-card food-section">
+    <div class="food-title">🦪 生蠔 Huîtres（9月份最佳時節！）</div>
+    <div class="food-row">
+      <div class="rest-name">Huîtrerie Régis</div>
+      <div class="rest-addr">3 Rue de Montfaucon, 75006 · 需訂位</div>
+      <div class="rest-desc">生蠔專門店，一打 Fine de Claire €25，配麵包奶油。最正宗。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Hu%C3%AEtrerie+R%C3%A9gis,+3+Rue+de+Montfaucon,+75006+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Le Wepler</div>
+      <div class="rest-addr">14 Place de Clichy, 75018</div>
+      <div class="rest-desc">大型海鮮 brasserie，生蠔 plateau + 白酒，人均€30-45。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Le+Wepler,+14+Pl.+de+Clichy,+75018+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Marché des Enfants Rouges（市集攤位）</div>
+      <div class="rest-addr">39 Rue de Bretagne, 75003 · 無需訂位</div>
+      <div class="rest-desc">市集內有生蠔攤，€12-15一打，站著食，最正宗市集體驗。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+des+Enfants+Rouges,+39+Rue+de+Bretagne,+75003+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Marché Grenelle（市集攤位）✅ 周三、日</div>
+      <div class="rest-addr">Blvd de Grenelle, 75015 · 7am-2:30pm</div>
+      <div class="rest-desc">新鮮海鮮攤，9月份 Fine de Claire 最佳，直接食。帶現金。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/March%C3%A9+Grenelle,+Bd+de+Grenelle,+75015+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Clamato（Septime 姊妹店）</div>
+      <div class="rest-addr">80 Rue de Charonne, 75011 · Walk-in only</div>
+      <div class="rest-desc">海鮮小菜 bar，創意海鮮料理，不設訂位，早到排隊。人均€40。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Clamato,+80+Rue+de+Charonne,+75011+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+  </div>
+
+  <div class="day-card food-section">
+    <div class="food-title">🦆 油封鴨 Confit de Canard</div>
+    <div class="food-row">
+      <div class="rest-name">Le Comptoir de la Gastronomie <span class="badge badge-bib">Bib Gourmand</span></div>
+      <div class="rest-addr">34 Rue Montmartre, 75001 · 需訂位</div>
+      <div class="rest-desc">百年老店，頂級食材，鴨腿入口即化，鵝肝同樣頂級，人均€40-55。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Le+Comptoir+de+la+Gastronomie,+34+Rue+Montmartre,+75001+Paris" target="_blank">📍 地圖</a><a class="chip chip-book" href="https://www.lecomptoirdelagastronomie.com" target="_blank">🍴 訂位</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Le Café du Marché</div>
+      <div class="rest-addr">38 Rue Cler, 75007</div>
+      <div class="rest-desc">本地人愛去的 bistro，油封鴨係招牌菜，午市€20-30，超抵。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Le+Caf%C3%A9+du+March%C3%A9,+38+Rue+Cler,+75007+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Bouillon Pigalle / Chartier</div>
+      <div class="rest-addr">各有兩間，蒙馬特及歌劇院區</div>
+      <div class="rest-desc">最抵食版油封鴨，€14-15一份，適合輕鬆晚餐。</div>
+    </div>
+  </div>
+
+  <div class="day-card food-section">
+    <div class="food-title">🫁 鵝肝 Foie Gras</div>
+    <div class="food-row">
+      <div class="rest-name">Le Comptoir de la Gastronomie</div>
+      <div class="rest-addr">34 Rue Montmartre, 75001</div>
+      <div class="rest-desc">有罐裝及新鮮煎鵝肝兩款，是全巴黎最頂級的鵝肝體驗之一。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/Le+Comptoir+de+la+Gastronomie,+34+Rue+Montmartre,+75001+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Allard</div>
+      <div class="rest-addr">41 Rue Saint-André-des-Arts, 75006</div>
+      <div class="rest-desc">傳統做法，terrine foie gras 入口即化，搭配 Sauternes 甜白酒。</div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">L'Ami Jean</div>
+      <div class="rest-addr">27 Rue Malar, 75007 · 需訂位</div>
+      <div class="rest-desc">巴斯克風格法式，鵝肝出色，人均€50，氣氛熱鬧。</div>
+      <div class="ev-links"><a class="chip chip-map" href="https://www.google.com/maps/place/L%27Ami+Jean,+27+Rue+Malar,+75007+Paris" target="_blank">📍 地圖</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Bouillon Pigalle</div>
+      <div class="rest-addr">22 Blvd de Clichy, 75018</div>
+      <div class="rest-desc">最抵食，煎鵝肝€12，適合想試鵝肝但預算有限的一餐。</div>
+    </div>
+  </div>
+
+  <div class="day-card food-section">
+    <div class="food-title">⭐ Bib Gourmand 精選 2026</div>
+    <div class="food-row">
+      <div class="rest-name">Septime <span class="badge badge-bib">極難訂·必試</span></div>
+      <div class="rest-addr">80 Rue de Charonne, 75011 · 提前數月訂</div>
+      <div class="rest-desc">巴黎最炙手可熱創意法式，Bertrand Grébaut 主廚。晚市€70+。旁邊有 Clamato（walk-in）備用。</div>
+      <div class="ev-links"><a class="chip chip-book" href="https://www.septime-charonne.fr" target="_blank">🍴 Septime官網</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Le Galopin <span class="badge badge-bib">Bib Gourmand</span></div>
+      <div class="rest-addr">34 Rue Sainte-Marthe, 75010 · 需訂位</div>
+      <div class="rest-desc">Canal Saint-Martin 附近，菜單每日更換，本地時令食材，人均€45-55。</div>
+      <div class="ev-links"><a class="chip chip-book" href="https://www.thefork.com" target="_blank">🍴 TheFork訂位</a></div>
+    </div>
+    <div class="food-row">
+      <div class="rest-name">Le Comptoir de la Gastronomie <span class="badge badge-bib">Bib Gourmand</span></div>
+      <div class="rest-addr">34 Rue Montmartre, 75001 · 需訂位</div>
+      <div class="rest-desc">傳統法式 + 精緻食材，鵝肝 + 油封鴨最強。人均€40-55。</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">💰 預算參考（每人每餐）</div>
+    Bouillon 類（Pigalle / Chartier）€20–30 · 市集小食 €10–20 · Bistro / Brasserie €35–50 · Bib Gourmand 正餐 €45–70 · 訂位提示：TheFork / LaFourchette 有時有折扣，部分餐廳只在官網訂位。
+  </div>
+</div>
+
+<!-- ===== TIPS ===== -->
+<div id="tips" class="panel">
+  <div class="sect-label">交通貼士</div>
+  <div class="day-card">
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">地鐵</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-transit"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">巴黎地鐵 2026 最新資訊</div>
+          <div class="ev-desc">• <b>紙票已全面廢止</b>（2026年完全停用），必須用 Navigo 卡或手機 NFC App<br>• Navigo 周票 €32.40（含5號線到 Laumière 直達所有景點）<br>• 單程票 €2.55，巴士/電車 €2.05（不同票，不可轉乘）<br>• <b>Google Maps</b> 完全支援巴黎地鐵查詢，全程用就好<br>• 蒙馬特纜車用普通 Navigo 票即可（免額外費）<br>• 末班車凌晨1:15（周五六延至2:15）<br>• 5號線從 Laumière 直達多個轉乘點（Gare du Nord / Gare de l'Est / République / Bastille）</div>
+          <div class="ev-links">
+            <a class="chip chip-book" href="https://www.ratp.fr/en" target="_blank">🌐 RATP官網</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-label">市集開放時間（重要）</div>
+  <div class="day-card">
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">必看</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">⚠️ Marché Grenelle 開市日期</div>
+          <div class="ev-desc"><b>只逢周三（7am–2:30pm）及周日（7am–2:30pm）開市</b>，周六不開！<br>行程安排：<br>• <b>9月16日（周三）</b>：早上可順路去（今日行程是第六區 + 聖母院）<br>• <b>9月20日（周日）</b>：Day 7 已安排去市集，最完美！</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">其他</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">其他市集參考</div>
+          <div class="ev-desc">• <b>Marché des Enfants Rouges</b>（3e）：周二至六 9am–8pm，周日 9am–4pm，周一休<br>• <b>Marché Saxe-Breteuil</b>（7e）：周四及<b>周六</b> 7am–2:30pm（今日可去！）<br>• <b>Marché Raspail Bio</b>（6e）：周日有機市集，9am–3pm<br>• <b>Rue Cler</b>（7e）：日常食材街，周一至六早市時間</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-label">語言 · 禮儀</div>
+  <div class="day-card">
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">法文</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">基本法文（有禮貌非常重要！）</div>
+          <div class="ev-desc">• 你好：<b>Bonjour</b>（任何時候先說，進店、問路都要說）<br>• 唔該：<b>S'il vous plaît</b>（si voo play）<br>• 多謝：<b>Merci</b><br>• 一位/兩位：<b>Une personne / Deux personnes</b><br>• 埋單：<b>L'addition s'il vous plaît</b><br>• 我想要：<b>Je voudrais…</b>（zhuh voo-dray）<br>• 法國人非常重視禮貌，進店先說 Bonjour，離店說 Au revoir，態度會完全不同！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-label">支付 · 安全</div>
+  <div class="day-card">
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">錢</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">付款貼士</div>
+          <div class="ev-desc">• 大部分餐廳接受 Visa/Mastercard，小市集多為現金<br>• 建議帶€100-150現金備用（市集、小店、雪糕等）<br>• 用 <b>Wise</b> 或 <b>Revolut</b> 換錢比機場劃算得多<br>• 服務費（service compris）通常已計入，可留€1-2表心意<br>• ⚠️ 在巴黎不能直接用銀行卡拍地鐵入閘，必須先買 Navigo 或下載 App</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">安全</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">防扒貼士</div>
+          <div class="ev-desc">• Gare du Nord、Châtelet、Anvers（蒙馬特）是扒手熱點<br>• 手機放褲袋前面，背包放胸前（在地鐵特別注意）<br>• 留意「聾啞人士募捐紙」「友善搭訕」等常見騙局<br>• 不要理會陌生人突然遞紙讓你寫名字或簽名<br>• 整體安全，正常注意就好，唔使過度擔心</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect-label">天氣 · 必備 App</div>
+  <div class="day-card">
+    <div class="timeline">
+      <div class="ev">
+        <div class="ev-time">天氣</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">9月巴黎天氣</div>
+          <div class="ev-desc">• 日間氣溫：20–24°C，夜間：14–16°C<br>• 光線絕美，旅客比夏天少，絕佳旅遊時節！<br>• 帶：一件輕薄外套（晚上涼）+ 摺疊雨傘（偶有陣雨）<br>• 舒適步行鞋必備（每日步行約1.5–2萬步）</div>
+        </div>
+      </div>
+      <div class="ev">
+        <div class="ev-time">App</div>
+        <div class="ev-dot-col"><div class="ev-dot dot-tip"></div></div>
+        <div class="ev-body">
+          <div class="ev-name">必備 App 清單</div>
+          <div class="ev-desc">• <b>Google Maps</b>：地鐵路線最準，全程依靠<br>• <b>Bonjour RATP / IDF Mobilités</b>：買地鐵票（可用手機 NFC）<br>• <b>TheFork / LaFourchette</b>：訂餐廳，有時有折扣<br>• <b>Notre-Dame de Paris App</b>：預約入場時段（iOS & Android）<br>• <b>Eurostar App</b>：查票、車廂位置<br>• <b>Citymapper</b>：交通備用 App<br>• <b>Wise / Revolut</b>：換錢、無手續費外幣消費</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    🗼 巴黎深度文青之旅 · 2026年9月14–21日<br>
+    如有疑問，隨時更新行程。Bon voyage！
+  </div>
+</div>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.nav-wrapper').offsetTop - 4, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
